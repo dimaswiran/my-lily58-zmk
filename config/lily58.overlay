@@ -2,3 +2,7 @@
     status = "okay";
     clock-frequency = <I2C_BITRATE_STANDARD>;
 };
+
+&kscan0 {
+    wakeup-source;
+};
