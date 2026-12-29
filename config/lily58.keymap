@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: MIT
  */
 
-#define ZMK_POINTING_DEFAULT_MOVE_VAL 1200
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 1560
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
@@ -26,6 +26,17 @@
 };
 
 / {
+    combos {
+        compatible = "zmk,combos";
+
+        combo_mouse_layer {
+            timeout-ms = <50>;
+            key-positions = <52 55>;
+            bindings = <&tog 3>;
+            layers = <0 1 2>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -69,18 +80,18 @@
 
         raise_layer {
 // ------------------------------------------------------------------------------------------------------------
-// |OUTTOG |  $  | KP7 | KP8  | KP9  | KP/  |                   | NMLK | CAPS  | INS   |      |       | PSCR  |
-// |OUTUSB |  %  | KP4 | KP5  | KP6  | KP*  |                   |      |       |   ^   |      | PGUP  | PGDN  |
-// |OUTBLE |     | KP1 | KP2  | KP3  | KP+  |                   |      |  <-   |   v   |  ->  | HOME  | END   |
+// |       |  $  | KP7 | KP8  | KP9  | KP/  |                   | NMLK | CAPS  | INS   |      |       | PSCR  |
+// |       |  %  | KP4 | KP5  | KP6  | KP*  |                   |      |       |   ^   |      | PGUP  | PGDN  |
+// |       |     | KP1 | KP2  | KP3  | KP+  |                   |      |  <-   |   v   |  ->  | HOME  | END   |
 // |       |     | KP0 | KP0  | KP.  | KP-  |   "="  |  |  ")"  |  +   |   -   |  =    |  [   |   ]   |   \   |
 //                     |      |      | ADJ  |        |  |       |      |       |       |
             display-name = "Raise";
             bindings = <
-&out OUT_TOG &kp DLLR  &kp KP_N7 &kp KP_N8 &kp KP_N9  &kp KP_DIVIDE                     &kp KP_NUM &kp CAPS &kp INS  &trans    &trans    &kp PSCRN
-&out OUT_USB &kp PRCNT &kp KP_N4 &kp KP_N5 &kp KP_N6  &kp KP_MULTIPLY                   &trans     &trans   &kp UP   &trans    &kp PG_UP &kp PG_DN
-&out OUT_BLE &trans    &kp KP_N1 &kp KP_N2 &kp KP_N3  &kp KP_PLUS                       &trans     &kp LEFT &kp DOWN &kp RIGHT &kp HOME  &kp END
-&trans       &trans    &kp KP_N0 &kp KP_N0 &kp KP_DOT &kp KP_MINUS &kp EQUAL  &kp RPAR  &kp PLUS   &kp MINUS &kp EQUAL &kp LBKT &kp RBKT &kp BSLH
-                                 &trans    &trans     &mo 3        &trans     &trans    &trans     &trans   &trans
+&trans &kp DLLR  &kp KP_N7 &kp KP_N8 &kp KP_N9  &kp KP_DIVIDE                     &kp KP_NUM &kp CAPS &kp INS  &trans    &trans    &kp PSCRN
+&trans &kp PRCNT &kp KP_N4 &kp KP_N5 &kp KP_N6  &kp KP_MULTIPLY                   &trans     &trans   &kp UP   &trans    &kp PG_UP &kp PG_DN
+&trans &trans    &kp KP_N1 &kp KP_N2 &kp KP_N3  &kp KP_PLUS                       &trans     &kp LEFT &kp DOWN &kp RIGHT &kp HOME  &kp END
+&trans &trans    &kp KP_N0 &kp KP_N0 &kp KP_DOT &kp KP_MINUS &kp EQUAL  &kp RPAR  &kp PLUS   &kp MINUS &kp EQUAL &kp LBKT &kp RBKT &kp BSLH
+                           &trans    &trans     &mo 3        &trans     &trans    &trans     &trans   &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
@@ -88,18 +99,18 @@
 
         adjust_layer {
 // ------------------------------------------------------------------------------------------------------------
-// | BTCLR | BT1 | BT2 |  BT3 |  BT4 |  BT5 |                   |      |       | MCLK  |      |       |       |
-// |       |     |     |      |      |      |                   |      | LCLK  | MS_UP | RCLK |       |       |
-// |       |     |     |      |      |      |                   |      | MS_LT | MS_DN |MS_RT |       |       |
-// |       |     |     |      |      |      |        |  |       |      | SCRUP | SCRDN |      |       |       |
-//                     |      |      |      |        |  |       |      |       |       |
+// | BTCLR | BT1 | BT2 |  BT3 |  BT4 |  BT5 |                   |OUTTOG|OUTUSB | MCLK  |OUTBLE|       |       |
+// |       |     |MCLK | RCLK | LCLK |      |                   |      | LCLK  | MS_UP | RCLK |       |       |
+// | SHFT  |     |     |      |      |      |                   |      | MS_LT | MS_DN |MS_RT |       |       |
+// | CTRL  |     |     |      |      |      |        |  |       |      | SCRUP | SCRDN |      |       |       |
+//                     |      |      | BASE |        |  |       | BASE |       |       |
             display-name = "Mouse/BT";
             bindings = <
-&bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4                  &none &none           &mkp MCLK       &none           &none &none
-&none      &none        &none        &none        &none        &none                         &none &mkp LCLK       &mmv MOVE_UP    &mkp RCLK       &none &none
-&none      &none        &none        &none        &none        &none                         &none &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT &none &none
-&none      &none        &none        &none        &none        &none        &none   &none    &none &msc MOVE_Y(30) &msc MOVE_Y(-30) &none          &none &none
-                                     &trans       &trans       &trans       &trans  &trans   &trans &trans         &trans
+&bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4                  &out OUT_TOG &out OUT_USB    &mkp MCLK        &out OUT_BLE    &none &none
+&none      &none        &mkp MCLK    &mkp RCLK    &mkp LCLK    &none                         &none        &mkp LCLK       &mmv MOVE_UP     &mkp RCLK       &none &none
+&trans     &none        &none        &none        &none        &none                         &none        &mmv MOVE_LEFT  &mmv MOVE_DOWN   &mmv MOVE_RIGHT &none &none
+&trans     &none        &none        &none        &none        &none        &none   &none    &none        &msc MOVE_Y(30) &msc MOVE_Y(-30) &none           &none &none
+                                     &trans       &trans       &to 0        &trans  &trans   &to 0        &trans          &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
