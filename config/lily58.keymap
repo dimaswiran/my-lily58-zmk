@@ -99,17 +99,17 @@
 
         adjust_layer {
 // ------------------------------------------------------------------------------------------------------------
-// | GRESC | BT1 | BT2 |  BT3 |  BT4 |  BT5 |                   |OUTTOG|OUTUSB | MCLK  |OUTBLE|       | BTCLR |
+// | GRESC |     |     |      |      |      |                   |OUTTOG|OUTUSB | MCLK  |OUTBLE|       | BTCLR |
 // |       |     |MCLK | RCLK | LCLK |      |                   |      | LCLK  | MS_UP | RCLK |       |       |
 // | SHFT  |     |     |      |      |      |                   |      | MS_LT | MS_DN |MS_RT |       |       |
-// | CTRL  |     |     |      |      |      |        |  |       |      | SCRUP | SCRDN |      |       |       |
+// | CTRL  | BT1 | BT2 |  BT3 |  BT4 |  BT5 |        |  |       |      | SCRUP | SCRDN |      |       |       |
 //                     |      |      | BASE |        |  |       | BASE |       |       |
             display-name = "Mouse/BT";
             bindings = <
-&gresc     &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4                  &out OUT_TOG &out OUT_USB    &mkp MCLK        &out OUT_BLE    &none &bt BT_CLR
+&gresc     &none        &none        &none        &none        &none                         &out OUT_TOG &out OUT_USB    &mkp MCLK        &out OUT_BLE    &none &bt BT_CLR
 &none      &none        &mkp MCLK    &mkp RCLK    &mkp LCLK    &none                         &none        &mkp LCLK       &mmv MOVE_UP     &mkp RCLK       &none &none
 &trans     &none        &none        &none        &none        &none                         &none        &mmv MOVE_LEFT  &mmv MOVE_DOWN   &mmv MOVE_RIGHT &none &none
-&trans     &none        &none        &none        &none        &none        &none   &none    &none        &msc MOVE_Y(30) &msc MOVE_Y(-30) &none           &none &none
+&trans     &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &none   &none    &none        &msc MOVE_Y(30) &msc MOVE_Y(-30) &none           &none &none
                                      &trans       &trans       &to 0        &trans  &trans   &to 0        &trans          &trans
             >;
 
