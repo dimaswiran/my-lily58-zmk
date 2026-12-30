@@ -15,7 +15,7 @@
 
 &mmv {
     acceleration-exponent = <2>;
-    time-to-max-speed-ms = <600>;
+    time-to-max-speed-ms = <400>;
     delay-ms = <0>;
 };
 
