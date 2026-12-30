@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: MIT
  */
 
-#define ZMK_POINTING_DEFAULT_MOVE_VAL 1560
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 2000
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
@@ -15,7 +15,7 @@
 
 &mmv {
     acceleration-exponent = <2>;
-    time-to-max-speed-ms = <500>;
+    time-to-max-speed-ms = <750>;
     delay-ms = <0>;
 };
 
